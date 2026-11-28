@@ -553,6 +553,76 @@ body {
   background: rgba(231, 76, 60, 0.1);
 }
 
+/* Insertion Point */
+.brainstorm-insert-point {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 8px;
+  margin: 2px 0;
+  cursor: pointer;
+  position: relative;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+
+.brainstorm-insert-point::before {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: transparent;
+  border-radius: 1px;
+  transition: all 0.15s;
+}
+
+.brainstorm-insert-point:hover::before {
+  background: var(--accent-planning, #9b59b6);
+  box-shadow: 0 0 6px rgba(155, 89, 182, 0.4);
+}
+
+.brainstorm-insert-point:hover {
+  height: 16px;
+}
+
+.brainstorm-insert-point.active {
+  height: 24px;
+  background: rgba(155, 89, 182, 0.1);
+}
+
+.brainstorm-insert-point.active::before {
+  background: var(--accent-planning, #9b59b6);
+  height: 3px;
+  box-shadow: 0 0 8px rgba(155, 89, 182, 0.5);
+}
+
+.brainstorm-insert-point.active::after {
+  content: 'inserting here';
+  position: absolute;
+  font-size: 0.7rem;
+  color: var(--accent-planning, #9b59b6);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.brainstorm-insert-clear {
+  background: transparent;
+  border: 1px solid var(--accent-planning, #9b59b6);
+  color: var(--accent-planning, #9b59b6);
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 0.5rem;
+}
+
+.brainstorm-insert-clear:hover {
+  background: var(--accent-planning, #9b59b6);
+  color: white;
+}
+
 /* Move to Plot Menu */
 .move-to-plot-menu {
   position: fixed;
@@ -645,8 +715,26 @@ body {
   font-size: 0.9rem;
 }
 
-.brainstorm-add-single {
+.brainstorm-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
   margin-bottom: 1.5rem;
+}
+
+.brainstorm-add-single {
+}
+
+.brainstorm-export {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.brainstorm-export:hover {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--accent-main);
 }
 
 .brainstorm-draft-section {
@@ -15381,39 +15469,63 @@ function renderBrainstormSubtab(container, scopeData) {
   
   let beatsHtml = '';
   if (hasBeats) {
+    let beatsContent = '';
+    bs.beats.forEach((beat, i) => {
+      // Insertion point before this beat
+      beatsContent += `
+        <div class="brainstorm-insert-point ${brainstormInsertionPoint === i ? 'active' : ''}"
+             onclick="setBrainstormInsertionPoint(${i})"
+             title="Click to insert new beats here"></div>
+      `;
+      beatsContent += `
+        <div class="brainstorm-beat" draggable="true" data-index="${i}">
+          <span class="brainstorm-beat-handle">⋮⋮</span>
+          <textarea class="brainstorm-beat-input"
+            onchange="updateBrainstormBeat(${i}, this.value)"
+            oninput="autoResizeTextarea(this)"
+            placeholder="Beat ${i + 1}...">${escapeHtml(beat)}</textarea>
+          <button class="brainstorm-to-plot-btn" onclick="openMoveToPlotMenu(${i})" title="Copy to Plot">&#8594;</button>
+          <button class="brainstorm-beat-delete" onclick="deleteBrainstormBeat(${i})">&times;</button>
+        </div>
+      `;
+    });
+    // Final insertion point (at the end, but before the add button)
+    beatsContent += `
+      <div class="brainstorm-insert-point ${brainstormInsertionPoint === bs.beats.length ? 'active' : ''}"
+           onclick="setBrainstormInsertionPoint(${bs.beats.length})"
+           title="Click to insert new beats here"></div>
+    `;
+
+    const insertIndicator = brainstormInsertionPoint !== null ?
+      `<button class="brainstorm-insert-clear" onclick="clearBrainstormInsertionPoint()">Clear insertion point</button>` : '';
+
     beatsHtml = `
       <div class="brainstorm-beats">
-        ${bs.beats.map((beat, i) => `
-          <div class="brainstorm-beat" draggable="true" data-index="${i}">
-            <span class="brainstorm-beat-handle">⋮⋮</span>
-            <textarea class="brainstorm-beat-input" 
-              onchange="updateBrainstormBeat(${i}, this.value)"
-              oninput="autoResizeTextarea(this)"
-              placeholder="Beat ${i + 1}...">${escapeHtml(beat)}</textarea>
-            <button class="brainstorm-to-plot-btn" onclick="openMoveToPlotMenu(${i})" title="Copy to Plot">&#8594;</button>
-            <button class="brainstorm-beat-delete" onclick="deleteBrainstormBeat(${i})">&times;</button>
-          </div>
-        `).join('')}
+        ${beatsContent}
       </div>
-      <button class="btn btn-sm brainstorm-add-single" onclick="addSingleBrainstormBeat()">+ Add Beat</button>
+      <div class="brainstorm-actions">
+        <button class="btn btn-sm brainstorm-add-single" onclick="addSingleBrainstormBeat()">+ Add Beat</button>
+        ${insertIndicator}
+        <button class="btn btn-sm brainstorm-export" onclick="exportBrainstormBeats()">Export TXT</button>
+      </div>
     `;
   }
-  
+
   container.innerHTML = `
     <div class="brainstorm-container">
-      <input type="text" class="brainstorm-title" 
-        value="${escapeHtml(bs.title)}" 
+      <input type="text" class="brainstorm-title"
+        value="${escapeHtml(bs.title)}"
         onchange="updateBrainstormTitle(this.value)"
         placeholder="Working title (e.g., 'Book 1', 'The Heist Arc', 'Season 2')...">
-      
+
       ${beatsHtml}
-      
+
       <div class="brainstorm-draft-section">
-        <textarea class="brainstorm-draft" 
+        <textarea class="brainstorm-draft"
           placeholder="Write your beats as a simple list, one per line...
 
 - Hero discovers the map
-- Meets the old mentor  
+- Meets the old mentor
 - First attempt fails
 - Training montage
 - Real confrontation
@@ -15472,20 +15584,27 @@ function convertBrainstormDraft() {
   const story = getCurrentStory();
   const scopeData = getCurrentScopeData();
   if (!scopeData?.planning?.brainstorm) return;
-  
+
   const draft = scopeData.planning.brainstorm.draft.trim();
   if (!draft) return;
-  
+
   // Split by newlines, clean up each line
   const lines = draft.split('\n')
     .map(line => line.trim())
     .map(line => line.replace(/^[-*•]\s*/, '')) // Remove bullet prefixes
     .filter(line => line.length > 0);
-  
+
   if (lines.length === 0) return;
-  
-  // Add to existing beats
-  scopeData.planning.brainstorm.beats = [...(scopeData.planning.brainstorm.beats || []), ...lines];
+
+  // Insert at insertion point or add to end
+  if (brainstormInsertionPoint !== null) {
+    scopeData.planning.brainstorm.beats.splice(brainstormInsertionPoint, 0, ...lines);
+    // Move insertion point past the inserted beats
+    brainstormInsertionPoint += lines.length;
+  } else {
+    scopeData.planning.brainstorm.beats = [...(scopeData.planning.brainstorm.beats || []), ...lines];
+  }
+
   scopeData.planning.brainstorm.draft = ''; // Clear the draft
   story.updatedAt = Date.now();
   saveState();
@@ -15506,15 +15625,19 @@ function deleteBrainstormBeat(index) {
   const story = getCurrentStory();
   const scopeData = getCurrentScopeData();
   if (!scopeData?.planning?.brainstorm) return;
-  
+
   const beat = scopeData.planning.brainstorm.beats[index];
   const beatPreview = beat && beat.length > 30 ? beat.substring(0, 30) + '...' : beat;
-  
+
   showConfirmModal(
     'Delete Beat',
     `Delete "${beatPreview}"?`,
     () => {
       scopeData.planning.brainstorm.beats.splice(index, 1);
+      // Adjust insertion point if needed
+      if (brainstormInsertionPoint !== null && index < brainstormInsertionPoint) {
+        brainstormInsertionPoint--;
+      }
       story.updatedAt = Date.now();
       saveState();
       renderPlanningTab();
@@ -15525,6 +15648,43 @@ function deleteBrainstormBeat(index) {
 }
 
 let pendingMoveToPlotIndex = null;
+let brainstormInsertionPoint = null; // null = end, number = insert before that index
+
+function exportBrainstormBeats() {
+  const story = getCurrentStory();
+  const scopeData = getCurrentScopeData();
+  if (!scopeData?.planning?.brainstorm?.beats) return;
+
+  const bs = scopeData.planning.brainstorm;
+  const beats = bs.beats.filter(b => b && b.trim());
+
+  if (beats.length === 0) return;
+
+  // Build the text content
+  let content = '';
+  if (bs.title) {
+    content += bs.title + '\n';
+    content += '='.repeat(bs.title.length) + '\n\n';
+  }
+
+  beats.forEach((beat, i) => {
+    content += `${i + 1}. ${beat}\n\n`;
+  });
+
+  // Create and download the file
+  const blob = new Blob([content], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const filename = bs.title ?
+    bs.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') + '-brainstorm.txt' :
+    'brainstorm.txt';
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
 
 function openMoveToPlotMenu(beatIndex) {
   pendingMoveToPlotIndex = beatIndex;
@@ -15608,21 +15768,46 @@ function executeMoveToPlot(plotBeatId) {
   renderPlanningTab();
 }
 
+function setBrainstormInsertionPoint(index) {
+  // Toggle if clicking the same point
+  if (brainstormInsertionPoint === index) {
+    brainstormInsertionPoint = null;
+  } else {
+    brainstormInsertionPoint = index;
+  }
+  renderPlanningTab();
+}
+
+function clearBrainstormInsertionPoint() {
+  brainstormInsertionPoint = null;
+  renderPlanningTab();
+}
+
 function addSingleBrainstormBeat() {
   const story = getCurrentStory();
   const scopeData = getCurrentScopeData();
   if (!scopeData?.planning?.brainstorm) return;
-  
-  scopeData.planning.brainstorm.beats.push('');
+
+  if (brainstormInsertionPoint !== null) {
+    // Insert at the specified position
+    scopeData.planning.brainstorm.beats.splice(brainstormInsertionPoint, 0, '');
+    // Move insertion point forward so next beat goes after this one
+    brainstormInsertionPoint++;
+  } else {
+    // Add to end
+    scopeData.planning.brainstorm.beats.push('');
+  }
+
   story.updatedAt = Date.now();
   saveState();
   renderPlanningTab();
-  
+
   // Focus the new beat
   setTimeout(() => {
     const inputs = document.querySelectorAll('.brainstorm-beat-input');
-    if (inputs.length > 0) {
-      inputs[inputs.length - 1].focus();
+    const focusIndex = brainstormInsertionPoint !== null ? brainstormInsertionPoint - 1 : inputs.length - 1;
+    if (inputs[focusIndex]) {
+      inputs[focusIndex].focus();
     }
   }, 50);
 }
@@ -15683,7 +15868,16 @@ function setupBrainstormDrag() {
       const beats = scopeData.planning.brainstorm.beats;
       const [removed] = beats.splice(draggedIndex, 1);
       beats.splice(targetIndex, 0, removed);
-      
+
+      // Adjust insertion point if it was affected by the move
+      if (brainstormInsertionPoint !== null) {
+        if (draggedIndex < brainstormInsertionPoint && targetIndex >= brainstormInsertionPoint) {
+          brainstormInsertionPoint--;
+        } else if (draggedIndex >= brainstormInsertionPoint && targetIndex < brainstormInsertionPoint) {
+          brainstormInsertionPoint++;
+        }
+      }
+
       story.updatedAt = Date.now();
       saveState();
       renderPlanningTab();
