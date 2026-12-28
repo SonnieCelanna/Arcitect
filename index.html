@@ -801,6 +801,306 @@ body {
   font-style: italic;
 }
 
+/* Brainstorm Mode Toggle */
+.brainstorm-mode-toggle {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.brainstorm-mode-btn {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  background: var(--bg-base);
+  border: none;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.brainstorm-mode-btn:first-child {
+  border-right: 1px solid var(--border);
+}
+
+.brainstorm-mode-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+}
+
+.brainstorm-mode-btn.active {
+  background: var(--accent-main);
+  color: white;
+  font-weight: 500;
+}
+
+/* Macro Beats */
+.macro-beats-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.macro-beat-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.macro-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0;
+  position: relative;
+}
+
+.macro-connector::before,
+.macro-connector::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  background: var(--border);
+}
+
+.macro-connector::before {
+  top: 0;
+  height: 0.5rem;
+}
+
+.macro-connector::after {
+  bottom: 0;
+  height: 0.5rem;
+}
+
+.macro-connector-label {
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.macro-connector-label.therefore {
+  background: linear-gradient(135deg, #2d6a4f, #40916c);
+  color: white;
+  box-shadow: 0 2px 8px rgba(45, 106, 79, 0.3);
+}
+
+.macro-connector-label.but-then {
+  background: linear-gradient(135deg, #9d4edd, #c77dff);
+  color: white;
+  box-shadow: 0 2px 8px rgba(157, 78, 221, 0.3);
+}
+
+.macro-beat {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  position: relative;
+}
+
+.macro-beat:hover {
+  border-color: var(--accent-main);
+}
+
+.macro-beat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.macro-beat-number {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.macro-beat-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.macro-beat-delete {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+}
+
+.macro-beat-delete:hover {
+  color: var(--accent-red, #e74c3c);
+  background: rgba(231, 76, 60, 0.1);
+}
+
+.macro-beat-input {
+  width: 100%;
+  min-height: 60px;
+  padding: 0.5rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  resize: none;
+}
+
+.macro-beat-input:focus {
+  outline: none;
+  border-color: var(--accent-main);
+}
+
+.macro-beat-counter {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.macro-beat-counter.over {
+  color: var(--accent-red, #e74c3c);
+  font-weight: 500;
+}
+
+/* Add Macro Beat Dialog */
+.macro-add-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+  margin-top: 0.5rem;
+  background: var(--bg-elevated);
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+}
+
+.macro-add-prompt {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.macro-connector-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.macro-connector-btn {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.macro-connector-btn.therefore {
+  background: linear-gradient(135deg, #2d6a4f, #40916c);
+  color: white;
+}
+
+.macro-connector-btn.therefore:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(45, 106, 79, 0.4);
+}
+
+.macro-connector-btn.but-then {
+  background: linear-gradient(135deg, #9d4edd, #c77dff);
+  color: white;
+}
+
+.macro-connector-btn.but-then:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(157, 78, 221, 0.4);
+}
+
+.macro-connector-btn.cancel {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.macro-connector-btn.cancel:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-secondary);
+}
+
+.macro-first-beat-btn {
+  padding: 1rem 2rem;
+  background: var(--bg-card);
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  width: 100%;
+}
+
+.macro-first-beat-btn:hover {
+  border-color: var(--accent-main);
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+.macro-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.macro-explanation {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.macro-explanation strong {
+  color: var(--text-primary);
+}
+
+.macro-explanation .connector-example {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.macro-explanation .connector-example.therefore {
+  background: rgba(45, 106, 79, 0.2);
+  color: #40916c;
+}
+
+.macro-explanation .connector-example.but-then {
+  background: rgba(157, 78, 221, 0.2);
+  color: #c77dff;
+}
+
 /* Premise Subtab */
 .premise-container {
   max-width: 650px;
@@ -9271,7 +9571,7 @@ function getScopeData(story, path) {
       beatThemes: {},
       planning: {
         activeSubtab: 'a',
-        brainstorm: { title: '', beats: [], draft: '' },
+        brainstorm: { title: '', beats: [], draft: '', mode: 'regular', macroBeats: [] },
         premise: { character: '', characterDesc: '', want: '', obstacle: '', stakes: '', incitingEvent: '', summary: '' },
         ideaBank: { ideas: [], draft: '', music: [], musicDraft: { url: '', notes: '' } },
         questions: { items: [], draft: '' },
@@ -9283,7 +9583,7 @@ function getScopeData(story, path) {
   if (!story.scopeData[key].planning) {
     story.scopeData[key].planning = {
       activeSubtab: 'a',
-      brainstorm: { title: '', beats: [], draft: '' },
+      brainstorm: { title: '', beats: [], draft: '', mode: 'regular', macroBeats: [] },
       premise: { character: '', characterDesc: '', want: '', obstacle: '', stakes: '', incitingEvent: '', summary: '' },
       ideaBank: { ideas: [], draft: '', music: [], musicDraft: { url: '', notes: '' } },
       questions: { items: [], draft: '' },
@@ -15270,7 +15570,7 @@ function renderPlanningTab() {
   if (!scopeData.planning) {
     scopeData.planning = {
       activeSubtab: 'a',
-      brainstorm: { title: '', beats: [], draft: '' },
+      brainstorm: { title: '', beats: [], draft: '', mode: 'regular', macroBeats: [] },
       premise: { character: '', characterDesc: '', want: '', obstacle: '', stakes: '', incitingEvent: '', summary: '' },
       ideaBank: { ideas: [], draft: '', music: [], musicDraft: { url: '', notes: '' } },
       questions: { items: [], draft: '' },
@@ -15465,59 +15765,70 @@ function enterScopeItemPlanning(itemId) {
 function renderBrainstormSubtab(container, scopeData) {
   const bs = scopeData.planning.brainstorm;
   if (!bs) return;
+
+  // Ensure mode and macroBeats exist
+  if (!bs.mode) bs.mode = 'regular';
+  if (!bs.macroBeats) bs.macroBeats = [];
+
+  const mode = bs.mode;
   const hasBeats = bs.beats && bs.beats.length > 0;
-  
-  let beatsHtml = '';
-  if (hasBeats) {
-    let beatsContent = '';
-    bs.beats.forEach((beat, i) => {
-      // Insertion point before this beat
+  const hasMacroBeats = bs.macroBeats && bs.macroBeats.length > 0;
+
+  // Mode toggle
+  const modeToggle = `
+    <div class="brainstorm-mode-toggle">
+      <button class="brainstorm-mode-btn ${mode === 'regular' ? 'active' : ''}" onclick="setBrainstormMode('regular')">Scene Beats</button>
+      <button class="brainstorm-mode-btn ${mode === 'macro' ? 'active' : ''}" onclick="setBrainstormMode('macro')">Macro Beats</button>
+    </div>
+  `;
+
+  let contentHtml = '';
+
+  if (mode === 'regular') {
+    // Regular brainstorm mode (existing code)
+    let beatsHtml = '';
+    if (hasBeats) {
+      let beatsContent = '';
+      bs.beats.forEach((beat, i) => {
+        beatsContent += `
+          <div class="brainstorm-insert-point ${brainstormInsertionPoint === i ? 'active' : ''}"
+               onclick="setBrainstormInsertionPoint(${i})"
+               title="Click to insert new beats here"></div>
+        `;
+        beatsContent += `
+          <div class="brainstorm-beat" draggable="true" data-index="${i}">
+            <span class="brainstorm-beat-handle">⋮⋮</span>
+            <textarea class="brainstorm-beat-input"
+              onchange="updateBrainstormBeat(${i}, this.value)"
+              oninput="autoResizeTextarea(this)"
+              placeholder="Beat ${i + 1}...">${escapeHtml(beat)}</textarea>
+            <button class="brainstorm-to-plot-btn" onclick="openMoveToPlotMenu(${i})" title="Copy to Plot">&#8594;</button>
+            <button class="brainstorm-beat-delete" onclick="deleteBrainstormBeat(${i})">&times;</button>
+          </div>
+        `;
+      });
       beatsContent += `
-        <div class="brainstorm-insert-point ${brainstormInsertionPoint === i ? 'active' : ''}"
-             onclick="setBrainstormInsertionPoint(${i})"
+        <div class="brainstorm-insert-point ${brainstormInsertionPoint === bs.beats.length ? 'active' : ''}"
+             onclick="setBrainstormInsertionPoint(${bs.beats.length})"
              title="Click to insert new beats here"></div>
       `;
-      beatsContent += `
-        <div class="brainstorm-beat" draggable="true" data-index="${i}">
-          <span class="brainstorm-beat-handle">⋮⋮</span>
-          <textarea class="brainstorm-beat-input"
-            onchange="updateBrainstormBeat(${i}, this.value)"
-            oninput="autoResizeTextarea(this)"
-            placeholder="Beat ${i + 1}...">${escapeHtml(beat)}</textarea>
-          <button class="brainstorm-to-plot-btn" onclick="openMoveToPlotMenu(${i})" title="Copy to Plot">&#8594;</button>
-          <button class="brainstorm-beat-delete" onclick="deleteBrainstormBeat(${i})">&times;</button>
+
+      const insertIndicator = brainstormInsertionPoint !== null ?
+        `<button class="brainstorm-insert-clear" onclick="clearBrainstormInsertionPoint()">Clear insertion point</button>` : '';
+
+      beatsHtml = `
+        <div class="brainstorm-beats">
+          ${beatsContent}
+        </div>
+        <div class="brainstorm-actions">
+          <button class="btn btn-sm brainstorm-add-single" onclick="addSingleBrainstormBeat()">+ Add Beat</button>
+          ${insertIndicator}
+          <button class="btn btn-sm brainstorm-export" onclick="exportBrainstormBeats()">Export TXT</button>
         </div>
       `;
-    });
-    // Final insertion point (at the end, but before the add button)
-    beatsContent += `
-      <div class="brainstorm-insert-point ${brainstormInsertionPoint === bs.beats.length ? 'active' : ''}"
-           onclick="setBrainstormInsertionPoint(${bs.beats.length})"
-           title="Click to insert new beats here"></div>
-    `;
+    }
 
-    const insertIndicator = brainstormInsertionPoint !== null ?
-      `<button class="brainstorm-insert-clear" onclick="clearBrainstormInsertionPoint()">Clear insertion point</button>` : '';
-
-    beatsHtml = `
-      <div class="brainstorm-beats">
-        ${beatsContent}
-      </div>
-      <div class="brainstorm-actions">
-        <button class="btn btn-sm brainstorm-add-single" onclick="addSingleBrainstormBeat()">+ Add Beat</button>
-        ${insertIndicator}
-        <button class="btn btn-sm brainstorm-export" onclick="exportBrainstormBeats()">Export TXT</button>
-      </div>
-    `;
-  }
-
-  container.innerHTML = `
-    <div class="brainstorm-container">
-      <input type="text" class="brainstorm-title"
-        value="${escapeHtml(bs.title)}"
-        onchange="updateBrainstormTitle(this.value)"
-        placeholder="Working title (e.g., 'Book 1', 'The Heist Arc', 'Season 2')...">
-
+    contentHtml = `
       ${beatsHtml}
 
       <div class="brainstorm-draft-section">
@@ -15533,15 +15844,105 @@ function renderBrainstormSubtab(container, scopeData) {
           onchange="updateBrainstormDraft(this.value)">${escapeHtml(bs.draft)}</textarea>
         <button class="btn btn-primary brainstorm-convert" onclick="convertBrainstormDraft()">Convert to Beats</button>
       </div>
-      
+
       <div class="brainstorm-explanation">
-        <strong>Brainstorm vs Plot</strong>
-        <p><strong>Brainstorm</strong> is your rough outline. You're sketching the sequence - "this happens, therefore this happens, which causes this" - following the natural chain of events and character psychology.</p>
-        <p><strong>Plot</strong> is where you fit those events into a structure. Frameworks help with pacing and audience expectations, but shouldn't override the logic you discovered here.</p>
-        <p>Starting in Brainstorm helps prevent the "checking boxes" problem - where characters do things because the structure demands it, not because it follows from who they are and what just happened. Get the causal chain right first, then see where the beats land.</p>
+        <strong>Scene Beats</strong>
+        <p>Your detailed scene-by-scene outline. Write freely, rearrange as needed. Good for detailed plotting and scene-level work.</p>
       </div>
+    `;
+  } else {
+    // Macro beats mode
+    let macroBeatsHtml = '';
+
+    if (hasMacroBeats) {
+      macroBeatsHtml = '<div class="macro-beats-container">';
+      bs.macroBeats.forEach((beat, i) => {
+        // Connector before this beat (except first)
+        if (i > 0) {
+          macroBeatsHtml += `
+            <div class="macro-connector">
+              <span class="macro-connector-label ${beat.connector}">${beat.connector === 'therefore' ? 'THEREFORE' : 'BUT THEN'}</span>
+            </div>
+          `;
+        }
+
+        const charCount = (beat.text || '').length;
+        const isOver = charCount > 240;
+
+        macroBeatsHtml += `
+          <div class="macro-beat-wrapper">
+            <div class="macro-beat">
+              <div class="macro-beat-header">
+                <span class="macro-beat-number">Beat ${i + 1}</span>
+                <div class="macro-beat-actions">
+                  <button class="macro-beat-delete" onclick="deleteMacroBeat(${i})">&times;</button>
+                </div>
+              </div>
+              <textarea class="macro-beat-input"
+                placeholder="What happens? (240 chars max)"
+                onchange="updateMacroBeat(${i}, this.value)"
+                oninput="updateMacroBeatCounter(this, ${i})">${escapeHtml(beat.text || '')}</textarea>
+              <div class="macro-beat-counter ${isOver ? 'over' : ''}" id="macroBeatCounter${i}">${charCount}/240</div>
+            </div>
+          </div>
+        `;
+      });
+      macroBeatsHtml += '</div>';
+
+      // Show add dialog if waiting to add
+      if (window.macroAddingBeat) {
+        macroBeatsHtml += `
+          <div class="macro-add-dialog">
+            <div class="macro-add-prompt">How does this next beat connect?</div>
+            <div class="macro-connector-buttons">
+              <button class="macro-connector-btn therefore" onclick="addMacroBeatWithConnector('therefore')">THEREFORE</button>
+              <button class="macro-connector-btn but-then" onclick="addMacroBeatWithConnector('but-then')">BUT THEN</button>
+              <button class="macro-connector-btn cancel" onclick="cancelAddMacroBeat()">Cancel</button>
+            </div>
+          </div>
+        `;
+      } else {
+        macroBeatsHtml += `
+          <div class="macro-actions">
+            <button class="btn btn-sm" onclick="startAddMacroBeat()">+ Add Beat</button>
+            <button class="btn btn-sm brainstorm-export" onclick="exportMacroBeats()">Export TXT</button>
+          </div>
+        `;
+      }
+    } else {
+      // No macro beats yet - show first beat button
+      macroBeatsHtml = `
+        <button class="macro-first-beat-btn" onclick="addFirstMacroBeat()">+ Add Your First Beat</button>
+      `;
+    }
+
+    contentHtml = `
+      ${macroBeatsHtml}
+
+      <div class="macro-explanation">
+        <strong>The "Therefore/But Then" Rule</strong>
+        <p>From Trey Parker and Matt Stone: Every beat should connect with
+          <span class="connector-example therefore">THEREFORE</span> (consequence) or
+          <span class="connector-example but-then">BUT THEN</span> (complication).
+          Never "and then" - that's just a list of things happening.</p>
+        <p><span class="connector-example therefore">THEREFORE</span> = This happens as a logical consequence of what came before.</p>
+        <p><span class="connector-example but-then">BUT THEN</span> = Something unexpected complicates or reverses things.</p>
+        <p>240 characters forces you to capture just the essence - the broad stroke that matters.</p>
+      </div>
+    `;
+  }
+
+  container.innerHTML = `
+    <div class="brainstorm-container">
+      <input type="text" class="brainstorm-title"
+        value="${escapeHtml(bs.title)}"
+        onchange="updateBrainstormTitle(this.value)"
+        placeholder="Working title (e.g., 'Book 1', 'The Heist Arc', 'Season 2')...">
+
+      ${modeToggle}
+      ${contentHtml}
     </div>
-    
+
     <div class="move-to-plot-menu" id="moveToPlotMenu" style="display: none;">
       <div class="move-to-plot-header">
         <span>Copy to Plot Beat</span>
@@ -15550,12 +15951,12 @@ function renderBrainstormSubtab(container, scopeData) {
       <div class="move-to-plot-options" id="moveToPlotOptions"></div>
     </div>
   `;
-  
-  // Setup drag and drop for beats
-  if (hasBeats) {
+
+  // Setup drag and drop for regular beats
+  if (mode === 'regular' && hasBeats) {
     setupBrainstormDrag();
   }
-  
+
   // Auto-resize textareas on load
   setTimeout(() => initAutoResizeTextareas(), 0);
 }
@@ -15883,6 +16284,172 @@ function setupBrainstormDrag() {
       renderPlanningTab();
     });
   });
+}
+
+// ===== MACRO BEATS FUNCTIONS =====
+window.macroAddingBeat = false;
+
+function setBrainstormMode(mode) {
+  const story = getCurrentStory();
+  const scopeData = getCurrentScopeData();
+  if (!scopeData?.planning?.brainstorm) return;
+
+  scopeData.planning.brainstorm.mode = mode;
+  story.updatedAt = Date.now();
+  saveState();
+  renderPlanningTab();
+}
+
+function addFirstMacroBeat() {
+  const story = getCurrentStory();
+  const scopeData = getCurrentScopeData();
+  if (!scopeData?.planning?.brainstorm) return;
+
+  if (!scopeData.planning.brainstorm.macroBeats) {
+    scopeData.planning.brainstorm.macroBeats = [];
+  }
+
+  // First beat has no connector
+  scopeData.planning.brainstorm.macroBeats.push({
+    text: '',
+    connector: null
+  });
+
+  story.updatedAt = Date.now();
+  saveState();
+  renderPlanningTab();
+
+  // Focus the new beat
+  setTimeout(() => {
+    const inputs = document.querySelectorAll('.macro-beat-input');
+    if (inputs.length > 0) {
+      inputs[inputs.length - 1].focus();
+    }
+  }, 50);
+}
+
+function startAddMacroBeat() {
+  window.macroAddingBeat = true;
+  renderPlanningTab();
+}
+
+function cancelAddMacroBeat() {
+  window.macroAddingBeat = false;
+  renderPlanningTab();
+}
+
+function addMacroBeatWithConnector(connector) {
+  const story = getCurrentStory();
+  const scopeData = getCurrentScopeData();
+  if (!scopeData?.planning?.brainstorm) return;
+
+  if (!scopeData.planning.brainstorm.macroBeats) {
+    scopeData.planning.brainstorm.macroBeats = [];
+  }
+
+  scopeData.planning.brainstorm.macroBeats.push({
+    text: '',
+    connector: connector
+  });
+
+  window.macroAddingBeat = false;
+  story.updatedAt = Date.now();
+  saveState();
+  renderPlanningTab();
+
+  // Focus the new beat
+  setTimeout(() => {
+    const inputs = document.querySelectorAll('.macro-beat-input');
+    if (inputs.length > 0) {
+      inputs[inputs.length - 1].focus();
+    }
+  }, 50);
+}
+
+function updateMacroBeat(index, value) {
+  const story = getCurrentStory();
+  const scopeData = getCurrentScopeData();
+  if (!scopeData?.planning?.brainstorm?.macroBeats?.[index]) return;
+
+  scopeData.planning.brainstorm.macroBeats[index].text = value;
+  story.updatedAt = Date.now();
+  saveState();
+}
+
+function updateMacroBeatCounter(textarea, index) {
+  const counter = document.getElementById(`macroBeatCounter${index}`);
+  if (counter) {
+    const count = textarea.value.length;
+    counter.textContent = `${count}/240`;
+    counter.classList.toggle('over', count > 240);
+  }
+}
+
+function deleteMacroBeat(index) {
+  const story = getCurrentStory();
+  const scopeData = getCurrentScopeData();
+  if (!scopeData?.planning?.brainstorm?.macroBeats) return;
+
+  const beat = scopeData.planning.brainstorm.macroBeats[index];
+  const preview = beat.text && beat.text.length > 30 ? beat.text.substring(0, 30) + '...' : beat.text;
+
+  showConfirmModal(
+    'Delete Beat',
+    `Delete "${preview || 'this beat'}"?`,
+    () => {
+      scopeData.planning.brainstorm.macroBeats.splice(index, 1);
+
+      // If we deleted the first beat and there are more, the new first beat shouldn't have a connector
+      if (index === 0 && scopeData.planning.brainstorm.macroBeats.length > 0) {
+        scopeData.planning.brainstorm.macroBeats[0].connector = null;
+      }
+
+      story.updatedAt = Date.now();
+      saveState();
+      renderPlanningTab();
+    },
+    'Delete',
+    true
+  );
+}
+
+function exportMacroBeats() {
+  const story = getCurrentStory();
+  const scopeData = getCurrentScopeData();
+  if (!scopeData?.planning?.brainstorm?.macroBeats) return;
+
+  const bs = scopeData.planning.brainstorm;
+  const beats = bs.macroBeats.filter(b => b.text && b.text.trim());
+
+  if (beats.length === 0) return;
+
+  // Build the text content
+  let content = '';
+  if (bs.title) {
+    content += bs.title + '\n';
+    content += '='.repeat(bs.title.length) + '\n\n';
+  }
+
+  beats.forEach((beat, i) => {
+    if (i > 0 && beat.connector) {
+      content += '\n' + (beat.connector === 'therefore' ? 'THEREFORE' : 'BUT THEN') + '\n\n';
+    }
+    content += `[${beat.text}]\n`;
+  });
+
+  // Create and download the file
+  const blob = new Blob([content], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const filename = bs.title ?
+    bs.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') + '-macro-beats.txt' :
+    'macro-beats.txt';
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 // ===== PREMISE SUBTAB =====
