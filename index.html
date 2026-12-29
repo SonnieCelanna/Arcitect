@@ -278,6 +278,7 @@ body {
 .workspace-tab[data-tab="info"].active { background: var(--accent-arc-flat); color: var(--bg-base); }
 .workspace-tab[data-tab="split"].active { background: #50b0b0; color: var(--bg-base); }
 .workspace-tab[data-tab="planning"].active { background: #9b59b6; color: var(--bg-base); }
+.workspace-tab[data-tab="scratchpad"].active { background: #e67e22; color: var(--bg-base); }
 
 /* Planning Tab Sub-tabs */
 .planning-toolbar {
@@ -2147,6 +2148,114 @@ body {
   font-size: 0.75rem;
   color: var(--text-muted);
   font-style: italic;
+}
+
+/* Character Dynamics */
+.planning-char-dynamics {
+  padding: 0.5rem 0;
+}
+
+.dynamics-intro {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.dynamics-empty {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 1rem;
+}
+
+.dynamic-item {
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.dynamic-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.dynamic-arrow {
+  color: var(--accent-main);
+  font-weight: bold;
+}
+
+.dynamic-target {
+  font-weight: 500;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.dynamic-delete {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+}
+
+.dynamic-delete:hover {
+  color: #e74c3c;
+}
+
+.dynamic-desc {
+  width: 100%;
+  min-height: 60px;
+  padding: 0.5rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: none;
+}
+
+.dynamic-desc:focus {
+  outline: none;
+  border-color: var(--accent-main);
+}
+
+.dynamic-counter {
+  text-align: right;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.dynamic-counter.over {
+  color: #e74c3c;
+}
+
+.dynamic-add {
+  margin-top: 0.5rem;
+}
+
+.dynamic-add select {
+  width: 100%;
+  padding: 0.5rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.dynamic-add select:focus {
+  outline: none;
+  border-color: var(--accent-main);
 }
 
 .btn-muted {
@@ -7312,6 +7421,92 @@ body.auto-expand-textareas textarea {
   color: var(--text-muted);
   text-align: center;
 }
+
+/* Scratchpad Subtab */
+.scratchpad-tab-container {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.scratchpad-tab-intro {
+  margin-bottom: 1rem;
+}
+
+.scratchpad-tab-intro p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.scratchpad-tab-empty {
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 2rem;
+}
+
+.scratchpad-tab-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.scratchpad-tab-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.scratchpad-tab-item:hover {
+  border-color: var(--accent-main);
+}
+
+.scratchpad-tab-text {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+  white-space: pre-wrap;
+}
+
+.scratchpad-tab-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.scratchpad-assign-select {
+  padding: 0.4rem 0.75rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.scratchpad-assign-select:focus {
+  outline: none;
+  border-color: var(--accent-main);
+}
+
+.scratchpad-tab-delete {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 1rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.scratchpad-tab-delete:hover {
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
 </style>
 </head>
 <body>
@@ -7350,6 +7545,7 @@ body.auto-expand-textareas textarea {
   </div>
   
   <div class="header-center" id="headerTabs" style="display: none;">
+    <button class="workspace-tab" data-tab="scratchpad">Scratchpad</button>
     <button class="workspace-tab" data-tab="planning">Planning</button>
     <button class="workspace-tab active" data-tab="plot">Plot</button>
     <button class="workspace-tab" data-tab="arcs">Arcs</button>
@@ -7449,6 +7645,13 @@ body.auto-expand-textareas textarea {
     </div>
 
     <div class="workspace-body" id="workspaceBody">
+      <!-- Scratchpad Tab -->
+      <div class="tab-content" id="scratchpadTab">
+        <div class="scratchpad-tab-container" id="scratchpadContent">
+          <!-- Scratchpad content populated by JS -->
+        </div>
+      </div>
+
       <!-- Planning Tab -->
       <div class="tab-content" id="planningTab">
         <div class="planning-toolbar">
@@ -15792,19 +15995,22 @@ function deleteFromRoster(index) {
 function switchTab(tab) {
   state.currentTab = tab;
   document.querySelectorAll('.workspace-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+  document.getElementById('scratchpadTab').classList.toggle('active', tab === 'scratchpad');
   document.getElementById('planningTab').classList.toggle('active', tab === 'planning');
   document.getElementById('plotTab').classList.toggle('active', tab === 'plot');
   document.getElementById('arcsTab').classList.toggle('active', tab === 'arcs');
   document.getElementById('splitTab').classList.toggle('active', tab === 'split');
   document.getElementById('allTab').classList.toggle('active', tab === 'all');
   document.getElementById('infoTab').classList.toggle('active', tab === 'info');
-  
+
   const showViewControls = (tab === 'plot' || tab === 'arcs');
   document.getElementById('viewToggle').style.display = showViewControls ? 'flex' : 'none';
   document.getElementById('guidanceToggle').style.display = showViewControls ? 'flex' : 'none';
   document.getElementById('frameworkWrapper').style.display = tab === 'plot' ? 'flex' : 'none';
-  
-  if (tab === 'planning') {
+
+  if (tab === 'scratchpad') {
+    renderScratchpadTab();
+  } else if (tab === 'planning') {
     renderPlanningTab();
   } else if (tab === 'all') {
     renderUnifiedCanvas();
@@ -16793,29 +16999,6 @@ function renderIdeaBankSubtab(container, scopeData) {
   }
   const ib = scopeData.planning.ideaBank;
 
-  // Get global scratchpad items
-  const scratchpadItems = getScratchpadItems();
-  let scratchpadHtml = '';
-  if (scratchpadItems.length > 0) {
-    scratchpadHtml = `
-      <div class="ideabank-section scratchpad-section">
-        <h3 class="ideabank-section-title">Scratchpad</h3>
-        <p class="ideabank-section-desc">Stray ideas not yet assigned to any story. Claim them here.</p>
-        <div class="scratchpad-items-list">
-          ${scratchpadItems.map(item => `
-            <div class="scratchpad-item">
-              <div class="scratchpad-item-text">${escapeHtml(item.text)}</div>
-              <div class="scratchpad-item-actions">
-                <button class="scratchpad-item-btn scratchpad-claim-btn" onclick="claimScratchpadItem('${item.id}')">Claim for This Story</button>
-                <button class="scratchpad-item-btn scratchpad-delete-btn" onclick="deleteScratchpadItemFromIdeas('${item.id}')">&times;</button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    `;
-  }
-
   let ideasHtml = '';
   if (ib.ideas && ib.ideas.length > 0) {
     ideasHtml = `
@@ -16854,8 +17037,6 @@ function renderIdeaBankSubtab(container, scopeData) {
   
   container.innerHTML = `
     <div class="ideabank-container">
-      ${scratchpadHtml}
-
       <div class="ideabank-section">
         <h3 class="ideabank-section-title">Ideas</h3>
         <p class="ideabank-section-desc">Scenes, moments, images, vibes. Stuff without a home yet.</p>
@@ -17736,6 +17917,8 @@ function renderPlanningCharactersSubtab(container, scopeData) {
                       onclick="setPlanningCharTab('${charId}', 'questions')">Role & Stakes</button>
               <button class="planning-char-tab ${activeTab === 'interview' ? 'active' : ''}"
                       onclick="setPlanningCharTab('${charId}', 'interview')">Interview</button>
+              <button class="planning-char-tab ${activeTab === 'dynamics' ? 'active' : ''}"
+                      onclick="setPlanningCharTab('${charId}', 'dynamics')">Dynamics</button>
             </div>
             <div class="planning-char-content">
         `;
@@ -17754,7 +17937,7 @@ function renderPlanningCharactersSubtab(container, scopeData) {
             `;
           });
           html += `</div>`;
-        } else {
+        } else if (activeTab === 'interview') {
           // Interview tab
           const interviews = thisCharData.interview || [];
           const savedQuestions = story.savedInterviewQuestions || [];
@@ -17816,6 +17999,68 @@ function renderPlanningCharactersSubtab(container, scopeData) {
               <button class="btn btn-sm" onclick="addInterviewItem('${charId}')">+ Add Question</button>
             </div>
           `;
+        } else if (activeTab === 'dynamics') {
+          // Dynamics tab - relationships with other characters
+          const dynamics = thisCharData.dynamics || [];
+          const otherChars = characters.filter((c, i) => {
+            const otherId = c.rosterId || `char_${i}`;
+            return otherId !== charId;
+          });
+
+          html += `
+            <div class="planning-char-dynamics">
+              <p class="dynamics-intro">How does ${escapeHtml(char.name)} relate to other characters? (240 chars max)</p>
+          `;
+
+          if (otherChars.length === 0) {
+            html += `<p class="dynamics-empty">Add more characters to map dynamics.</p>`;
+          } else {
+            // Show existing dynamics
+            dynamics.forEach((dyn, dynIdx) => {
+              const targetChar = characters.find(c => (c.rosterId || `char_${characters.indexOf(c)}`) === dyn.targetId);
+              if (targetChar) {
+                const charCount = (dyn.description || '').length;
+                html += `
+                  <div class="dynamic-item">
+                    <div class="dynamic-header">
+                      <span class="dynamic-arrow">→</span>
+                      <span class="dynamic-target">${escapeHtml(targetChar.name)}</span>
+                      <button class="dynamic-delete" onclick="deleteDynamic('${charId}', ${dynIdx})">&times;</button>
+                    </div>
+                    <textarea class="dynamic-desc"
+                              maxlength="240"
+                              placeholder="Describe their dynamic..."
+                              onchange="updateDynamic('${charId}', ${dynIdx}, this.value)"
+                              oninput="updateDynamicCounter(this)">${escapeHtml(dyn.description || '')}</textarea>
+                    <div class="dynamic-counter ${charCount > 240 ? 'over' : ''}">${charCount}/240</div>
+                  </div>
+                `;
+              }
+            });
+
+            // Add new dynamic dropdown
+            const usedTargets = dynamics.map(d => d.targetId);
+            const availableChars = otherChars.filter(c => {
+              const otherId = c.rosterId || `char_${characters.indexOf(c)}`;
+              return !usedTargets.includes(otherId);
+            });
+
+            if (availableChars.length > 0) {
+              html += `
+                <div class="dynamic-add">
+                  <select onchange="addDynamic('${charId}', this.value); this.value='';">
+                    <option value="">+ Add dynamic with...</option>
+                    ${availableChars.map(c => {
+                      const otherId = c.rosterId || `char_${characters.indexOf(c)}`;
+                      return `<option value="${otherId}">${escapeHtml(c.name)}</option>`;
+                    }).join('')}
+                  </select>
+                </div>
+              `;
+            }
+          }
+
+          html += `</div>`;
         }
 
         html += `
@@ -17881,6 +18126,62 @@ function updatePlanningCharQuestion(charId, questionKey, value) {
   const story = getCurrentStory();
   story.updatedAt = Date.now();
   saveState();
+}
+
+// Character Dynamics functions
+function addDynamic(charId, targetId) {
+  if (!targetId) return;
+
+  const scopeData = getCurrentScopeData();
+  if (!scopeData?.planning?.characterData) return;
+
+  if (!scopeData.planning.characterData[charId]) {
+    scopeData.planning.characterData[charId] = { questions: {}, interview: [], dynamics: [] };
+  }
+  if (!scopeData.planning.characterData[charId].dynamics) {
+    scopeData.planning.characterData[charId].dynamics = [];
+  }
+
+  scopeData.planning.characterData[charId].dynamics.push({ targetId: targetId, description: '' });
+
+  const story = getCurrentStory();
+  story.updatedAt = Date.now();
+  saveState();
+  renderPlanningTab();
+}
+
+function updateDynamic(charId, dynIdx, value) {
+  const scopeData = getCurrentScopeData();
+  const dynamics = scopeData?.planning?.characterData?.[charId]?.dynamics;
+  if (!dynamics || !dynamics[dynIdx]) return;
+
+  dynamics[dynIdx].description = value;
+
+  const story = getCurrentStory();
+  story.updatedAt = Date.now();
+  saveState();
+}
+
+function deleteDynamic(charId, dynIdx) {
+  const scopeData = getCurrentScopeData();
+  const dynamics = scopeData?.planning?.characterData?.[charId]?.dynamics;
+  if (!dynamics) return;
+
+  dynamics.splice(dynIdx, 1);
+
+  const story = getCurrentStory();
+  story.updatedAt = Date.now();
+  saveState();
+  renderPlanningTab();
+}
+
+function updateDynamicCounter(textarea) {
+  const counter = textarea.nextElementSibling;
+  if (counter && counter.classList.contains('dynamic-counter')) {
+    const count = textarea.value.length;
+    counter.textContent = `${count}/240`;
+    counter.classList.toggle('over', count > 240);
+  }
 }
 
 function addInterviewItem(charId) {
@@ -18740,6 +19041,91 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ===== GLOBAL SCRATCHPAD =====
+function renderScratchpadTab() {
+  const container = document.getElementById('scratchpadContent');
+  if (!container) return;
+
+  const items = getScratchpadItems();
+  const stories = state.stories || [];
+
+  let itemsHtml = '';
+  if (items.length === 0) {
+    itemsHtml = `<p class="scratchpad-tab-empty">No ideas in scratchpad. Use the pencil button in the corner to capture stray thoughts.</p>`;
+  } else {
+    itemsHtml = items.map(item => {
+      const storyOptions = stories.map(s =>
+        `<option value="${s.id}">${escapeHtml(s.name || 'Untitled')}</option>`
+      ).join('');
+
+      return `
+        <div class="scratchpad-tab-item">
+          <div class="scratchpad-tab-text">${escapeHtml(item.text)}</div>
+          <div class="scratchpad-tab-actions">
+            <select class="scratchpad-assign-select" onchange="assignScratchpadToStory('${item.id}', this.value)">
+              <option value="">Assign to story...</option>
+              ${storyOptions}
+            </select>
+            <button class="scratchpad-tab-delete" onclick="deleteScratchpadItem('${item.id}')">&times;</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  container.innerHTML = `
+    <div class="scratchpad-tab-container">
+      <div class="scratchpad-tab-intro">
+        <p>Ideas captured here aren't tied to any story yet. Assign them when you know where they belong.</p>
+      </div>
+      <div class="scratchpad-tab-items">
+        ${itemsHtml}
+      </div>
+    </div>
+  `;
+}
+
+function assignScratchpadToStory(itemId, storyId) {
+  if (!storyId) return;
+
+  const items = getScratchpadItems();
+  const item = items.find(i => i.id === itemId);
+  if (!item) return;
+
+  const story = state.stories.find(s => s.id === storyId);
+  if (!story) return;
+
+  // Initialize story scope data if needed
+  if (!story.scopeData) story.scopeData = {};
+  if (!story.scopeData.planning) story.scopeData.planning = {};
+  if (!story.scopeData.planning.ideaBank) story.scopeData.planning.ideaBank = { ideas: [], draft: '' };
+  if (!story.scopeData.planning.ideaBank.ideas) story.scopeData.planning.ideaBank.ideas = [];
+
+  // Add to story's idea bank
+  story.scopeData.planning.ideaBank.ideas.push(item.text);
+
+  // Remove from scratchpad
+  const index = items.findIndex(i => i.id === itemId);
+  items.splice(index, 1);
+  saveScratchpadItems(items);
+
+  story.updatedAt = Date.now();
+  saveState();
+  renderScratchpadTab();
+
+  showToast(`Assigned to "${story.name || 'Untitled'}"`);
+}
+
+function deleteScratchpadItem(id) {
+  const items = getScratchpadItems();
+  const index = items.findIndex(item => item.id === id);
+
+  if (index > -1) {
+    items.splice(index, 1);
+    saveScratchpadItems(items);
+    renderScratchpadTab();
+  }
+}
+
 function getScratchpadItems() {
   try {
     const items = localStorage.getItem('arcitect_scratchpad');
@@ -18787,100 +19173,6 @@ function addScratchpadItem() {
   showToast('Idea captured');
 }
 
-function deleteScratchpadItem(id) {
-  const items = getScratchpadItems();
-  const index = items.findIndex(item => item.id === id);
-
-  if (index > -1) {
-    items.splice(index, 1);
-    saveScratchpadItems(items);
-  }
-}
-
-function claimScratchpadItem(id) {
-  const story = getCurrentStory();
-  if (!story) {
-    showToast('Select or create a story first');
-    return;
-  }
-
-  const items = getScratchpadItems();
-  const item = items.find(i => i.id === id);
-
-  if (!item) return;
-
-  // Add to current story's idea bank
-  const scopeData = getCurrentScopeData();
-  if (!scopeData.planning) scopeData.planning = {};
-  if (!scopeData.planning.ideaBank) scopeData.planning.ideaBank = { ideas: [], draft: '' };
-  if (!scopeData.planning.ideaBank.ideas) scopeData.planning.ideaBank.ideas = [];
-
-  // Store just the text string for compatibility
-  scopeData.planning.ideaBank.ideas.push(item.text);
-
-  // Remove from scratchpad
-  const index = items.findIndex(i => i.id === id);
-  items.splice(index, 1);
-  saveScratchpadItems(items);
-
-  story.updatedAt = Date.now();
-  saveState();
-
-  // Re-render the Ideas tab
-  renderPlanningTab();
-
-  // Show confirmation
-  showToast('Idea claimed');
-}
-
-function deleteScratchpadItemFromIdeas(id) {
-  const items = getScratchpadItems();
-  const index = items.findIndex(item => item.id === id);
-
-  if (index > -1) {
-    items.splice(index, 1);
-    saveScratchpadItems(items);
-    renderPlanningTab();
-  }
-}
-
-function showToast(message) {
-  // Simple toast notification
-  const existing = document.querySelector('.toast-notification');
-  if (existing) existing.remove();
-
-  const toast = document.createElement('div');
-  toast.className = 'toast-notification';
-  toast.textContent = message;
-  toast.style.cssText = `
-    position: fixed;
-    bottom: 6rem;
-    right: 5rem;
-    background: var(--bg-elevated);
-    border: 1px solid var(--accent-main);
-    color: var(--text-primary);
-    padding: 0.75rem 1rem;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    z-index: 1000;
-    animation: fadeInOut 2s forwards;
-  `;
-
-  document.body.appendChild(toast);
-  setTimeout(() => toast.remove(), 2000);
-}
-
-// Add toast animation
-const toastStyle = document.createElement('style');
-toastStyle.textContent = `
-  @keyframes fadeInOut {
-    0% { opacity: 0; transform: translateY(10px); }
-    15% { opacity: 1; transform: translateY(0); }
-    85% { opacity: 1; transform: translateY(0); }
-    100% { opacity: 0; transform: translateY(-10px); }
-  }
-`;
-document.head.appendChild(toastStyle);
 </script>
 
 </body>
