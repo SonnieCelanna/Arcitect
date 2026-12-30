@@ -19054,7 +19054,7 @@ function renderScratchpadTab() {
   } else {
     itemsHtml = items.map(item => {
       const storyOptions = stories.map(s =>
-        `<option value="${s.id}">${escapeHtml(s.name || 'Untitled')}</option>`
+        `<option value="${s.id}">${escapeHtml(s.title || 'Untitled')}</option>`
       ).join('');
 
       return `
@@ -19112,7 +19112,7 @@ function assignScratchpadToStory(itemId, storyId) {
   saveState();
   renderScratchpadTab();
 
-  showToast(`Assigned to "${story.name || 'Untitled'}"`);
+  showToast(`Assigned to "${story.title || 'Untitled'}"`);
 }
 
 function deleteScratchpadItem(id) {
