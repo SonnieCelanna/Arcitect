@@ -278,7 +278,6 @@ body {
 .workspace-tab[data-tab="info"].active { background: var(--accent-arc-flat); color: var(--bg-base); }
 .workspace-tab[data-tab="split"].active { background: #50b0b0; color: var(--bg-base); }
 .workspace-tab[data-tab="planning"].active { background: #9b59b6; color: var(--bg-base); }
-.workspace-tab[data-tab="scratchpad"].active { background: #e67e22; color: var(--bg-base); }
 
 /* Planning Tab Sub-tabs */
 .planning-toolbar {
@@ -899,6 +898,12 @@ body {
   box-shadow: 0 2px 8px rgba(157, 78, 221, 0.3);
 }
 
+.macro-connector-label.meanwhile {
+  background: linear-gradient(135deg, #5a8ab0, #7ca8c8);
+  color: white;
+  box-shadow: 0 2px 8px rgba(90, 138, 176, 0.3);
+}
+
 .macro-beat {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -1033,6 +1038,16 @@ body {
   box-shadow: 0 4px 12px rgba(157, 78, 221, 0.4);
 }
 
+.macro-connector-btn.meanwhile {
+  background: linear-gradient(135deg, #5a8ab0, #7ca8c8);
+  color: white;
+}
+
+.macro-connector-btn.meanwhile:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(90, 138, 176, 0.4);
+}
+
 .macro-connector-btn.cancel {
   background: var(--bg-card);
   color: var(--text-muted);
@@ -1100,6 +1115,11 @@ body {
 .macro-explanation .connector-example.but-then {
   background: rgba(157, 78, 221, 0.2);
   color: #c77dff;
+}
+
+.macro-explanation .connector-example.meanwhile {
+  background: rgba(90, 138, 176, 0.2);
+  color: #7ca8c8;
 }
 
 /* Premise Subtab */
@@ -2148,114 +2168,6 @@ body {
   font-size: 0.75rem;
   color: var(--text-muted);
   font-style: italic;
-}
-
-/* Character Dynamics */
-.planning-char-dynamics {
-  padding: 0.5rem 0;
-}
-
-.dynamics-intro {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin-bottom: 1rem;
-}
-
-.dynamics-empty {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  font-style: italic;
-  text-align: center;
-  padding: 1rem;
-}
-
-.dynamic-item {
-  background: var(--bg-base);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.dynamic-header {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.dynamic-arrow {
-  color: var(--accent-main);
-  font-weight: bold;
-}
-
-.dynamic-target {
-  font-weight: 500;
-  color: var(--text-primary);
-  flex: 1;
-}
-
-.dynamic-delete {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  font-size: 1.1rem;
-  cursor: pointer;
-  padding: 0.2rem 0.4rem;
-}
-
-.dynamic-delete:hover {
-  color: #e74c3c;
-}
-
-.dynamic-desc {
-  width: 100%;
-  min-height: 60px;
-  padding: 0.5rem;
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 0.9rem;
-  resize: none;
-}
-
-.dynamic-desc:focus {
-  outline: none;
-  border-color: var(--accent-main);
-}
-
-.dynamic-counter {
-  text-align: right;
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-}
-
-.dynamic-counter.over {
-  color: #e74c3c;
-}
-
-.dynamic-add {
-  margin-top: 0.5rem;
-}
-
-.dynamic-add select {
-  width: 100%;
-  padding: 0.5rem;
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--text-secondary);
-  font-family: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.dynamic-add select:focus {
-  outline: none;
-  border-color: var(--accent-main);
 }
 
 .btn-muted {
@@ -7178,357 +7090,9 @@ body.auto-expand-textareas textarea {
     gap: 0.25rem;
   }
 }
-
-/* Global Scratchpad */
-.scratchpad-btn {
-  position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-main), var(--accent-dim));
-  border: none;
-  color: white;
-  font-size: 1.5rem;
-  cursor: pointer;
-  box-shadow: 0 4px 15px rgba(124, 156, 184, 0.4);
-  z-index: 900;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.scratchpad-btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 6px 20px rgba(124, 156, 184, 0.5);
-}
-
-.scratchpad-panel {
-  position: fixed;
-  bottom: 5rem;
-  right: 1.5rem;
-  width: 350px;
-  max-height: 500px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow-lg);
-  z-index: 901;
-  display: none;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.scratchpad-panel.open {
-  display: flex;
-}
-
-.scratchpad-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--border);
-  background: linear-gradient(135deg, rgba(124, 156, 184, 0.1), rgba(74, 106, 136, 0.05));
-}
-
-.scratchpad-header h3 {
-  margin: 0;
-  font-size: 0.95rem;
-  color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.scratchpad-close {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  font-size: 1.3rem;
-  cursor: pointer;
-  padding: 0.25rem;
-}
-
-.scratchpad-close:hover {
-  color: var(--text-primary);
-}
-
-.scratchpad-input-area {
-  padding: 0.75rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.scratchpad-input {
-  width: 100%;
-  min-height: 60px;
-  padding: 0.5rem;
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 0.9rem;
-  resize: none;
-}
-
-.scratchpad-input:focus {
-  outline: none;
-  border-color: var(--accent-main);
-}
-
-.scratchpad-input::placeholder {
-  color: var(--text-muted);
-  font-style: italic;
-}
-
-.scratchpad-add-btn {
-  margin-top: 0.5rem;
-  width: 100%;
-  padding: 0.5rem;
-  background: var(--accent-main);
-  border: none;
-  border-radius: 6px;
-  color: white;
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.scratchpad-add-btn:hover {
-  background: var(--accent-bright);
-}
-
-.scratchpad-items {
-  flex: 1;
-  overflow-y: auto;
-  padding: 0.5rem;
-}
-
-.scratchpad-empty {
-  text-align: center;
-  padding: 2rem 1rem;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-style: italic;
-}
-
-.scratchpad-item {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.75rem;
-  margin-bottom: 0.5rem;
-  position: relative;
-}
-
-.scratchpad-item:hover {
-  border-color: var(--accent-main);
-}
-
-.scratchpad-item-text {
-  font-size: 0.85rem;
-  color: var(--text-primary);
-  line-height: 1.4;
-  margin-bottom: 0.5rem;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.scratchpad-item-actions {
-  display: flex;
-  gap: 0.5rem;
-  justify-content: flex-end;
-}
-
-.scratchpad-item-btn {
-  padding: 0.25rem 0.5rem;
-  font-size: 0.7rem;
-  border-radius: 4px;
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  transition: all 0.15s;
-}
-
-.scratchpad-claim-btn {
-  background: var(--accent-main);
-  color: white;
-}
-
-.scratchpad-claim-btn:hover {
-  filter: brightness(1.1);
-}
-
-.scratchpad-delete-btn {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-}
-
-.scratchpad-delete-btn:hover {
-  border-color: var(--accent-red, #e74c3c);
-  color: var(--accent-red, #e74c3c);
-}
-
-/* Scratchpad in Ideas tab */
-.scratchpad-section {
-  border: 1px dashed var(--accent-main);
-  background: rgba(124, 156, 184, 0.05);
-}
-
-.scratchpad-items-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-
-.scratchpad-items-list .scratchpad-item {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.75rem;
-}
-
-.scratchpad-items-list .scratchpad-item:hover {
-  border-color: var(--accent-main);
-}
-
-.scratchpad-items-list .scratchpad-item-text {
-  font-size: 0.9rem;
-  color: var(--text-primary);
-  line-height: 1.4;
-  margin-bottom: 0.5rem;
-  white-space: pre-wrap;
-}
-
-.scratchpad-items-list .scratchpad-item-actions {
-  display: flex;
-  gap: 0.5rem;
-  justify-content: flex-end;
-}
-
-.scratchpad-hint {
-  padding: 0.5rem 0.75rem;
-  background: var(--bg-base);
-  border-top: 1px solid var(--border);
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  text-align: center;
-}
-
-/* Scratchpad Subtab */
-.scratchpad-tab-container {
-  max-width: 650px;
-  margin: 0 auto;
-}
-
-.scratchpad-tab-intro {
-  margin-bottom: 1rem;
-}
-
-.scratchpad-tab-intro p {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-}
-
-.scratchpad-tab-empty {
-  color: var(--text-muted);
-  font-style: italic;
-  text-align: center;
-  padding: 2rem;
-}
-
-.scratchpad-tab-items {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.scratchpad-tab-item {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1rem;
-}
-
-.scratchpad-tab-item:hover {
-  border-color: var(--accent-main);
-}
-
-.scratchpad-tab-text {
-  font-size: 0.95rem;
-  color: var(--text-primary);
-  line-height: 1.5;
-  margin-bottom: 0.75rem;
-  white-space: pre-wrap;
-}
-
-.scratchpad-tab-actions {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: flex-end;
-}
-
-.scratchpad-assign-select {
-  padding: 0.4rem 0.75rem;
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--text-secondary);
-  font-family: inherit;
-  font-size: 0.8rem;
-  cursor: pointer;
-  min-width: 150px;
-}
-
-.scratchpad-assign-select:focus {
-  outline: none;
-  border-color: var(--accent-main);
-}
-
-.scratchpad-tab-delete {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 1rem;
-  padding: 0.3rem 0.6rem;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.scratchpad-tab-delete:hover {
-  border-color: #e74c3c;
-  color: #e74c3c;
-}
 </style>
 </head>
 <body>
-
-<!-- Global Scratchpad -->
-<button class="scratchpad-btn" onclick="toggleScratchpad()" title="Scratchpad - capture stray ideas">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 20h9"></path>
-    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-  </svg>
-</button>
-<div class="scratchpad-panel" id="scratchpadPanel">
-  <div class="scratchpad-header">
-    <h3>Scratchpad</h3>
-    <button class="scratchpad-close" onclick="toggleScratchpad()">&times;</button>
-  </div>
-  <div class="scratchpad-input-area">
-    <textarea class="scratchpad-input" id="scratchpadInput" placeholder="Quick capture - jot down that idea before it escapes..." onkeydown="if(event.key==='Enter' && event.ctrlKey) addScratchpadItem()"></textarea>
-    <button class="scratchpad-add-btn" onclick="addScratchpadItem()">Capture &amp; Close</button>
-  </div>
-  <div class="scratchpad-hint">Find your captured ideas in any story's Ideas tab.</div>
-</div>
 
 <header class="app-header">
   <div class="header-left">
@@ -7545,7 +7109,6 @@ body.auto-expand-textareas textarea {
   </div>
   
   <div class="header-center" id="headerTabs" style="display: none;">
-    <button class="workspace-tab" data-tab="scratchpad">Scratchpad</button>
     <button class="workspace-tab" data-tab="planning">Planning</button>
     <button class="workspace-tab active" data-tab="plot">Plot</button>
     <button class="workspace-tab" data-tab="arcs">Arcs</button>
@@ -7645,13 +7208,6 @@ body.auto-expand-textareas textarea {
     </div>
 
     <div class="workspace-body" id="workspaceBody">
-      <!-- Scratchpad Tab -->
-      <div class="tab-content" id="scratchpadTab">
-        <div class="scratchpad-tab-container" id="scratchpadContent">
-          <!-- Scratchpad content populated by JS -->
-        </div>
-      </div>
-
       <!-- Planning Tab -->
       <div class="tab-content" id="planningTab">
         <div class="planning-toolbar">
@@ -15995,22 +15551,19 @@ function deleteFromRoster(index) {
 function switchTab(tab) {
   state.currentTab = tab;
   document.querySelectorAll('.workspace-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
-  document.getElementById('scratchpadTab').classList.toggle('active', tab === 'scratchpad');
   document.getElementById('planningTab').classList.toggle('active', tab === 'planning');
   document.getElementById('plotTab').classList.toggle('active', tab === 'plot');
   document.getElementById('arcsTab').classList.toggle('active', tab === 'arcs');
   document.getElementById('splitTab').classList.toggle('active', tab === 'split');
   document.getElementById('allTab').classList.toggle('active', tab === 'all');
   document.getElementById('infoTab').classList.toggle('active', tab === 'info');
-
+  
   const showViewControls = (tab === 'plot' || tab === 'arcs');
   document.getElementById('viewToggle').style.display = showViewControls ? 'flex' : 'none';
   document.getElementById('guidanceToggle').style.display = showViewControls ? 'flex' : 'none';
   document.getElementById('frameworkWrapper').style.display = tab === 'plot' ? 'flex' : 'none';
-
-  if (tab === 'scratchpad') {
-    renderScratchpadTab();
-  } else if (tab === 'planning') {
+  
+  if (tab === 'planning') {
     renderPlanningTab();
   } else if (tab === 'all') {
     renderUnifiedCanvas();
@@ -16329,7 +15882,7 @@ function renderBrainstormSubtab(container, scopeData) {
         if (i > 0) {
           macroBeatsHtml += `
             <div class="macro-connector">
-              <span class="macro-connector-label ${beat.connector}">${beat.connector === 'therefore' ? 'THEREFORE' : 'BUT THEN'}</span>
+              <span class="macro-connector-label ${beat.connector}">${beat.connector === 'therefore' ? 'THEREFORE' : beat.connector === 'meanwhile' ? 'MEANWHILE' : 'BUT THEN'}</span>
             </div>
           `;
         }
@@ -16365,6 +15918,7 @@ function renderBrainstormSubtab(container, scopeData) {
             <div class="macro-connector-buttons">
               <button class="macro-connector-btn therefore" onclick="addMacroBeatWithConnector('therefore')">THEREFORE</button>
               <button class="macro-connector-btn but-then" onclick="addMacroBeatWithConnector('but-then')">BUT THEN</button>
+              <button class="macro-connector-btn meanwhile" onclick="addMacroBeatWithConnector('meanwhile')">MEANWHILE</button>
               <button class="macro-connector-btn cancel" onclick="cancelAddMacroBeat()">Cancel</button>
             </div>
           </div>
@@ -16390,10 +15944,12 @@ function renderBrainstormSubtab(container, scopeData) {
       <div class="macro-explanation">
         <strong>The "Therefore/But Then" Rule</strong>
         <p>From Trey Parker and Matt Stone: Every beat should connect with
-          <span class="connector-example therefore">THEREFORE</span> (consequence) or
-          <span class="connector-example but-then">BUT THEN</span> (complication).</p>
+          <span class="connector-example therefore">THEREFORE</span> (consequence),
+          <span class="connector-example but-then">BUT THEN</span> (complication), or
+          <span class="connector-example meanwhile">MEANWHILE</span> (parallel thread).</p>
         <p><span class="connector-example therefore">THEREFORE</span> = This happens as a logical consequence of what came before.</p>
         <p><span class="connector-example but-then">BUT THEN</span> = Something unexpected complicates or reverses things.</p>
+        <p><span class="connector-example meanwhile">MEANWHILE</span> = Cut to another character or plotline running in parallel.</p>
         <p><strong>"And then" is terrible at the macro level.</strong> At the scene-to-scene level, it means your story is just a list of things happening with no causality. Within a scene, "and then" is acceptable - characters can talk, then do something else - but even there, cause and effect makes for stronger writing.</p>
         <p>240 characters forces you to capture just the essence - the broad stroke that matters.</p>
       </div>
@@ -16900,7 +16456,9 @@ function exportMacroBeats() {
 
   beats.forEach((beat, i) => {
     if (i > 0 && beat.connector) {
-      content += '\n' + (beat.connector === 'therefore' ? 'THEREFORE' : 'BUT THEN') + '\n\n';
+      const connectorText = beat.connector === 'therefore' ? 'THEREFORE' :
+                            beat.connector === 'meanwhile' ? 'MEANWHILE' : 'BUT THEN';
+      content += '\n' + connectorText + '\n\n';
     }
     content += `[${beat.text}]\n`;
   });
@@ -16998,17 +16556,17 @@ function renderIdeaBankSubtab(container, scopeData) {
     scopeData.planning.ideaBank = { ideas: [], draft: '', music: [], musicDraft: { url: '', notes: '' } };
   }
   const ib = scopeData.planning.ideaBank;
-
+  
   let ideasHtml = '';
   if (ib.ideas && ib.ideas.length > 0) {
     ideasHtml = `
       <div class="ideabank-items">
         ${ib.ideas.map((idea, i) => `
           <div class="ideabank-item">
-            <textarea class="ideabank-item-input"
+            <textarea class="ideabank-item-input" 
               onchange="updateIdeaBankIdea(${i}, this.value)"
               oninput="autoResizeTextarea(this)"
-              placeholder="Idea...">${escapeHtml(typeof idea === 'object' ? idea.text : idea)}</textarea>
+              placeholder="Idea...">${escapeHtml(idea)}</textarea>
             <button class="ideabank-item-delete" onclick="deleteIdeaBankIdea(${i})">&times;</button>
           </div>
         `).join('')}
@@ -17040,9 +16598,9 @@ function renderIdeaBankSubtab(container, scopeData) {
       <div class="ideabank-section">
         <h3 class="ideabank-section-title">Ideas</h3>
         <p class="ideabank-section-desc">Scenes, moments, images, vibes. Stuff without a home yet.</p>
-
+        
         ${ideasHtml}
-
+        
         <div class="ideabank-draft-section">
           <textarea class="ideabank-draft" placeholder="Dump ideas here, one per line..."
             onchange="updateIdeaBankDraft(this.value)">${escapeHtml(ib.draft)}</textarea>
@@ -17917,8 +17475,6 @@ function renderPlanningCharactersSubtab(container, scopeData) {
                       onclick="setPlanningCharTab('${charId}', 'questions')">Role & Stakes</button>
               <button class="planning-char-tab ${activeTab === 'interview' ? 'active' : ''}"
                       onclick="setPlanningCharTab('${charId}', 'interview')">Interview</button>
-              <button class="planning-char-tab ${activeTab === 'dynamics' ? 'active' : ''}"
-                      onclick="setPlanningCharTab('${charId}', 'dynamics')">Dynamics</button>
             </div>
             <div class="planning-char-content">
         `;
@@ -17937,7 +17493,7 @@ function renderPlanningCharactersSubtab(container, scopeData) {
             `;
           });
           html += `</div>`;
-        } else if (activeTab === 'interview') {
+        } else {
           // Interview tab
           const interviews = thisCharData.interview || [];
           const savedQuestions = story.savedInterviewQuestions || [];
@@ -17999,68 +17555,6 @@ function renderPlanningCharactersSubtab(container, scopeData) {
               <button class="btn btn-sm" onclick="addInterviewItem('${charId}')">+ Add Question</button>
             </div>
           `;
-        } else if (activeTab === 'dynamics') {
-          // Dynamics tab - relationships with other characters
-          const dynamics = thisCharData.dynamics || [];
-          const otherChars = characters.filter((c, i) => {
-            const otherId = c.rosterId || `char_${i}`;
-            return otherId !== charId;
-          });
-
-          html += `
-            <div class="planning-char-dynamics">
-              <p class="dynamics-intro">How does ${escapeHtml(char.name)} relate to other characters? (240 chars max)</p>
-          `;
-
-          if (otherChars.length === 0) {
-            html += `<p class="dynamics-empty">Add more characters to map dynamics.</p>`;
-          } else {
-            // Show existing dynamics
-            dynamics.forEach((dyn, dynIdx) => {
-              const targetChar = characters.find(c => (c.rosterId || `char_${characters.indexOf(c)}`) === dyn.targetId);
-              if (targetChar) {
-                const charCount = (dyn.description || '').length;
-                html += `
-                  <div class="dynamic-item">
-                    <div class="dynamic-header">
-                      <span class="dynamic-arrow">→</span>
-                      <span class="dynamic-target">${escapeHtml(targetChar.name)}</span>
-                      <button class="dynamic-delete" onclick="deleteDynamic('${charId}', ${dynIdx})">&times;</button>
-                    </div>
-                    <textarea class="dynamic-desc"
-                              maxlength="240"
-                              placeholder="Describe their dynamic..."
-                              onchange="updateDynamic('${charId}', ${dynIdx}, this.value)"
-                              oninput="updateDynamicCounter(this)">${escapeHtml(dyn.description || '')}</textarea>
-                    <div class="dynamic-counter ${charCount > 240 ? 'over' : ''}">${charCount}/240</div>
-                  </div>
-                `;
-              }
-            });
-
-            // Add new dynamic dropdown
-            const usedTargets = dynamics.map(d => d.targetId);
-            const availableChars = otherChars.filter(c => {
-              const otherId = c.rosterId || `char_${characters.indexOf(c)}`;
-              return !usedTargets.includes(otherId);
-            });
-
-            if (availableChars.length > 0) {
-              html += `
-                <div class="dynamic-add">
-                  <select onchange="addDynamic('${charId}', this.value); this.value='';">
-                    <option value="">+ Add dynamic with...</option>
-                    ${availableChars.map(c => {
-                      const otherId = c.rosterId || `char_${characters.indexOf(c)}`;
-                      return `<option value="${otherId}">${escapeHtml(c.name)}</option>`;
-                    }).join('')}
-                  </select>
-                </div>
-              `;
-            }
-          }
-
-          html += `</div>`;
         }
 
         html += `
@@ -18126,62 +17620,6 @@ function updatePlanningCharQuestion(charId, questionKey, value) {
   const story = getCurrentStory();
   story.updatedAt = Date.now();
   saveState();
-}
-
-// Character Dynamics functions
-function addDynamic(charId, targetId) {
-  if (!targetId) return;
-
-  const scopeData = getCurrentScopeData();
-  if (!scopeData?.planning?.characterData) return;
-
-  if (!scopeData.planning.characterData[charId]) {
-    scopeData.planning.characterData[charId] = { questions: {}, interview: [], dynamics: [] };
-  }
-  if (!scopeData.planning.characterData[charId].dynamics) {
-    scopeData.planning.characterData[charId].dynamics = [];
-  }
-
-  scopeData.planning.characterData[charId].dynamics.push({ targetId: targetId, description: '' });
-
-  const story = getCurrentStory();
-  story.updatedAt = Date.now();
-  saveState();
-  renderPlanningTab();
-}
-
-function updateDynamic(charId, dynIdx, value) {
-  const scopeData = getCurrentScopeData();
-  const dynamics = scopeData?.planning?.characterData?.[charId]?.dynamics;
-  if (!dynamics || !dynamics[dynIdx]) return;
-
-  dynamics[dynIdx].description = value;
-
-  const story = getCurrentStory();
-  story.updatedAt = Date.now();
-  saveState();
-}
-
-function deleteDynamic(charId, dynIdx) {
-  const scopeData = getCurrentScopeData();
-  const dynamics = scopeData?.planning?.characterData?.[charId]?.dynamics;
-  if (!dynamics) return;
-
-  dynamics.splice(dynIdx, 1);
-
-  const story = getCurrentStory();
-  story.updatedAt = Date.now();
-  saveState();
-  renderPlanningTab();
-}
-
-function updateDynamicCounter(textarea) {
-  const counter = textarea.nextElementSibling;
-  if (counter && counter.classList.contains('dynamic-counter')) {
-    const count = textarea.value.length;
-    counter.textContent = `${count}/240`;
-    counter.classList.toggle('over', count > 240);
-  }
 }
 
 function addInterviewItem(charId) {
@@ -19037,142 +18475,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('searchModal').addEventListener('click', (e) => {
     if (e.target.id === 'searchModal') closeSearch();
   });
-
 });
-
-// ===== GLOBAL SCRATCHPAD =====
-function renderScratchpadTab() {
-  const container = document.getElementById('scratchpadContent');
-  if (!container) return;
-
-  const items = getScratchpadItems();
-  const stories = state.stories || [];
-
-  let itemsHtml = '';
-  if (items.length === 0) {
-    itemsHtml = `<p class="scratchpad-tab-empty">No ideas in scratchpad. Use the pencil button in the corner to capture stray thoughts.</p>`;
-  } else {
-    itemsHtml = items.map(item => {
-      const storyOptions = stories.map(s =>
-        `<option value="${s.id}">${escapeHtml(s.title || 'Untitled')}</option>`
-      ).join('');
-
-      return `
-        <div class="scratchpad-tab-item">
-          <div class="scratchpad-tab-text">${escapeHtml(item.text)}</div>
-          <div class="scratchpad-tab-actions">
-            <select class="scratchpad-assign-select" onchange="assignScratchpadToStory('${item.id}', this.value)">
-              <option value="">Assign to story...</option>
-              ${storyOptions}
-            </select>
-            <button class="scratchpad-tab-delete" onclick="deleteScratchpadItem('${item.id}')">&times;</button>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  container.innerHTML = `
-    <div class="scratchpad-tab-container">
-      <div class="scratchpad-tab-intro">
-        <p>Ideas captured here aren't tied to any story yet. Assign them when you know where they belong.</p>
-      </div>
-      <div class="scratchpad-tab-items">
-        ${itemsHtml}
-      </div>
-    </div>
-  `;
-}
-
-function assignScratchpadToStory(itemId, storyId) {
-  if (!storyId) return;
-
-  const items = getScratchpadItems();
-  const item = items.find(i => i.id === itemId);
-  if (!item) return;
-
-  const story = state.stories.find(s => s.id === storyId);
-  if (!story) return;
-
-  // Initialize story scope data if needed
-  if (!story.scopeData) story.scopeData = {};
-  if (!story.scopeData.planning) story.scopeData.planning = {};
-  if (!story.scopeData.planning.ideaBank) story.scopeData.planning.ideaBank = { ideas: [], draft: '' };
-  if (!story.scopeData.planning.ideaBank.ideas) story.scopeData.planning.ideaBank.ideas = [];
-
-  // Add to story's idea bank
-  story.scopeData.planning.ideaBank.ideas.push(item.text);
-
-  // Remove from scratchpad
-  const index = items.findIndex(i => i.id === itemId);
-  items.splice(index, 1);
-  saveScratchpadItems(items);
-
-  story.updatedAt = Date.now();
-  saveState();
-  renderScratchpadTab();
-
-  showToast(`Assigned to "${story.title || 'Untitled'}"`);
-}
-
-function deleteScratchpadItem(id) {
-  const items = getScratchpadItems();
-  const index = items.findIndex(item => item.id === id);
-
-  if (index > -1) {
-    items.splice(index, 1);
-    saveScratchpadItems(items);
-    renderScratchpadTab();
-  }
-}
-
-function getScratchpadItems() {
-  try {
-    const items = localStorage.getItem('arcitect_scratchpad');
-    return items ? JSON.parse(items) : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function saveScratchpadItems(items) {
-  try {
-    localStorage.setItem('arcitect_scratchpad', JSON.stringify(items));
-  } catch (e) {
-    console.error('Failed to save scratchpad:', e);
-  }
-}
-
-function toggleScratchpad() {
-  const panel = document.getElementById('scratchpadPanel');
-  panel.classList.toggle('open');
-
-  if (panel.classList.contains('open')) {
-    document.getElementById('scratchpadInput').focus();
-  }
-}
-
-function addScratchpadItem() {
-  const input = document.getElementById('scratchpadInput');
-  const text = input.value.trim();
-
-  if (!text) return;
-
-  const items = getScratchpadItems();
-  items.unshift({
-    id: Date.now().toString(),
-    text: text,
-    createdAt: Date.now()
-  });
-
-  saveScratchpadItems(items);
-  input.value = '';
-
-  // Close panel and show confirmation
-  toggleScratchpad();
-  showToast('Idea captured');
-}
-
 </script>
 
 </body>
